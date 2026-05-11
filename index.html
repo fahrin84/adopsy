@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adopsy™ - Choose Your Language</title>
+  <script src="https://cdn.jsdelivr.net/npm/google-translate-element@latest/element.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2d5016 0%, #1a3a0a 50%, #4a7c2c 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .language-intro-container {
+      background: white;
+      border-radius: 20px;
+      padding: 60px 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(45, 80, 22, 0.3);
+      text-align: center;
+    }
+
+    .adopsy-logo {
+      font-size: 48px;
+      font-weight: 900;
+      color: #2d5016;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .intro-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a3a0a;
+      margin-bottom: 40px;
+    }
+
+    .language-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    .lang-btn {
+      background: #f5f5f5;
+      border: 2px solid #e0e0e0;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #333;
+    }
+
+    .lang-btn:hover {
+      background: #e8f5e9;
+      border-color: #4a7c2c;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(45, 80, 22, 0.2);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 100%);
+      color: white;
+      border-color: #2d5016;
+      box-shadow: 0 8px 24px rgba(45, 80, 22, 0.3);
+    }
+
+    .get-started-btn {
+      background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 100%);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(45, 80, 22, 0.3);
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .get-started-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(45, 80, 22, 0.4);
+    }
+
+    .get-started-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: #666;
+      margin-top: 20px;
+    }
+
+    #google_translate_element { display: none !important; }
+    .skiptranslate { display: none !important; }
+
+    @media (max-width: 600px) {
+      .language-intro-container {
+        padding: 40px 24px;
+      }
+
+      .intro-title {
+        font-size: 24px;
+      }
+
+      .adopsy-logo {
+        font-size: 36px;
+      }
+
+      .language-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="language-intro-container">
+   <div class="adopsy-logo">
+    ADOPSY™
+   </div>
+   <h1 class="intro-title">Choose Your Language</h1>
+   <div class="language-options" id="languageOptions"><button class="lang-btn" data-lang="en">🇺🇸 English</button> <button class="lang-btn" data-lang="ms">🇲🇾 Bahasa Melayu</button> <button class="lang-btn" data-lang="id">🇮🇩 Bahasa Indonesia</button> <button class="lang-btn" data-lang="zh-CN">🇨🇳 中文</button> <button class="lang-btn" data-lang="ar">🇸🇦 العربية</button> <button class="lang-btn" data-lang="es">🇪🇸 Español</button>
+   </div><button class="get-started-btn" id="getStartedBtn" disabled>Get Started</button>
+   <p class="tagline">Redefining Agricultural Productivity Through Advanced Pollination Science</p>
+  </div>
+  <div id="google_translate_element"></div>
+  <script>
+    let selectedLanguage = 'en';
+
+    // Language button selection
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        selectedLanguage = this.dataset.lang;
+        document.getElementById('getStartedBtn').disabled = false;
+      });
+    });
+
+    // Get Started button
+    document.getElementById('getStartedBtn').addEventListener('click', function() {
+      // Save language preference
+      localStorage.setItem('adopsy_language', selectedLanguage);
+      
+      // Redirect to page-1
+      window.location.hash = 'page-1';
+    });
+
+    // Initialize Google Translate
+    window.googleTranslateElementInit = function() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,ms,id,zh-CN,ar,es'
+      }, 'google_translate_element');
+    };
+
+    // Auto-select English by default
+    document.querySelector('[data-lang="en"]').classList.add('active');
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f98672110f24748',t:'MTc3ODQxMDQzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
